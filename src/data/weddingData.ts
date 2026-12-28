@@ -326,7 +326,8 @@ export const weddingData = {
 
   photoGallery: {
     /** Paste your deployed PhotoGalleryWebhook.gs Web App URL here to enable Instant-Live uploads */
-    webhookUrl: '',
+    webhookUrl:
+      'https://script.google.com/macros/s/AKfycbw5Mq09iygTk3PKxj3G9YT4IXGxT4fSCy8roit6g5PHHzfCKBbMw3C0psjWjUaOMdOi/exec',
     maxPhotosPerBatch: 5,
     shareUrl: 'https://razeltags.github.io/razel-jane-wedding/#captured-moments',
   },
