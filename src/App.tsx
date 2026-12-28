@@ -155,7 +155,7 @@ function WeddingInvitation() {
         <HeroCountdown />
 
         {/* C. Our Story & Prenup Gallery */}
-        <StoryGallery />
+        <StoryGallery guestName={guestParams.guestName ?? undefined} />
 
         {/* D. Ceremony & Reception Details */}
         <VenuesSection />

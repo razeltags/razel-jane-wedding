@@ -324,6 +324,13 @@ export const weddingData = {
     maxDefaultSeats: 1,
   },
 
+  photoGallery: {
+    /** Paste your deployed PhotoGalleryWebhook.gs Web App URL here to enable Instant-Live uploads */
+    webhookUrl: '',
+    maxPhotosPerBatch: 5,
+    shareUrl: 'https://razeltags.github.io/razel-jane-wedding/#captured-moments',
+  },
+
   faqs: [
     {
       question: 'Are children invited to the wedding?',
