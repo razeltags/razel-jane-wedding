@@ -146,8 +146,8 @@ export const weddingData = {
       title: 'The Proposal',
       description:
         'The unforgettable moment that turned our love story into a lifelong promise.',
-      image:
-        'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80',
+      image: './images/proposal-2026.jpg',
+      slides: ['./images/proposal-2026.jpg'],
     },
     {
       year: '2027',
