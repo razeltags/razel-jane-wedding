@@ -98,8 +98,8 @@ export const weddingData = {
   },
 
   media: {
-    /** Place your MP3 at /public/music/libu-libong-buwan-tahanan.mp3 */
-    backgroundMusicPath: './music/libu-libong-buwan-tahanan.mp3',
+    /** Place your MP3 at /public/music/libu-libong-buwan-tahanan-std.mp3 */
+    backgroundMusicPath: './music/libu-libong-buwan-tahanan-std.mp3',
     musicTitle: 'Libu-Libong Buwan x Tahanan',
     heroImage:
       'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85',
