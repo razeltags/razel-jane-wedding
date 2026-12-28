@@ -1,0 +1,339 @@
+export interface StoryMilestone {
+  year: string;
+  title: string;
+  description: string;
+  image: string;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption?: string;
+  aspect: 'portrait' | 'landscape' | 'square';
+}
+
+export interface VenueDetails {
+  id: 'ceremony' | 'reception';
+  label: string;
+  title: string;
+  name: string;
+  address: string;
+  timeDisplay: string;
+  note: string;
+  startIso: string; // Asia/Manila ISO string with +08:00
+  endIso: string;
+  lat: number;
+  lng: number;
+  googleMapsUrl: string;
+  wazeUrl: string;
+  image: string;
+}
+
+export interface SponsorPair {
+  ninong: string;
+  ninang: string;
+}
+
+export interface SecondarySponsor {
+  role: 'Candle' | 'Veil' | 'Cord';
+  subtitle: string;
+  male: string;
+  female: string;
+}
+
+export interface ColorSwatch {
+  name: string;
+  hex: string;
+  description: string;
+}
+
+export interface AttireLookbookItem {
+  colorName: string;
+  hex: string;
+  category: 'Ladies' | 'Gentlemen';
+  outfitLabel: string;
+  image: string;
+}
+
+export interface GiftAccount {
+  id: 'gcash' | 'maya' | 'bank';
+  label: string;
+  provider: string;
+  accountName: string;
+  accountNumber: string;
+  branchOrNote?: string;
+  qrImage?: string; // Place your QR image in /public/images/ and set e.g. '/images/qr-gcash.png'
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const weddingData = {
+  couple: {
+    groomFirst: 'Razel',
+    groomFull: 'Razel Tagalog',
+    brideFirst: 'Jane',
+    brideFull: 'Jane Amamince',
+    monogram: 'R & J',
+    initials: { first: 'R', second: 'J' },
+    hashtag: '',
+    formalLine: 'Together with our beloved families, we joyfully invite you to celebrate the beginning of our lifelong commitment.',
+    bibleVerse: {
+      text: 'God has poured out His love into our hearts.',
+      reference: 'Romans 5:5',
+    },
+  },
+
+  date: {
+    displayDate: 'Wednesday, 05 May 2027',
+    shortDate: '05 • 05 • 2027',
+    dayAndTime: 'Ceremony at 3:00 PM',
+    locationSummary: 'Cebu City',
+    /** Ceremony start in Asia/Manila (UTC+8) for the live countdown timer */
+    ceremonyStartIso: '2027-05-05T15:00:00+08:00',
+    rsvpDeadline: 'April 5, 2027',
+  },
+
+  media: {
+    /** Place your MP3 at /public/music/libu-libong-buwan-tahanan.mp3 */
+    backgroundMusicPath: './music/libu-libong-buwan-tahanan.mp3',
+    musicTitle: 'Libu-Libong Buwan x Tahanan',
+    heroImage:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85',
+    coverBackgroundImage:
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
+  },
+
+  story: [
+    {
+      year: '2024',
+      title: 'MBA Classmates to Forever',
+      description:
+        'What started as being classmates in MBA soon led to our first face-to-face meeting—and before long, we became official lovers.',
+      image:
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      year: '2025',
+      title: 'Travels & New Horizons',
+      description:
+        'A year of exploring side by side—from our very first trip together to our first international travel adventure.',
+      image:
+        'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      year: '2026',
+      title: 'The Proposal',
+      description:
+        'The unforgettable moment that turned our love story into a lifelong promise.',
+      image:
+        'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80',
+    },
+    {
+      year: '2027',
+      title: 'The Wedding',
+      description:
+        'Surrounded by our dearest family and friends in Cebu City, we joyfully say "I do" on May 5, 2027.',
+      image:
+        'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+    },
+  ] as StoryMilestone[],
+
+  gallery: [
+    {
+      id: 'g1',
+      src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Razel and Jane walking hand in hand',
+      caption: 'Golden hour at the ridge',
+      aspect: 'portrait',
+    },
+    {
+      id: 'g2',
+      src: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Couple embracing softly',
+      caption: 'Quiet moments before forever',
+      aspect: 'landscape',
+    },
+    {
+      id: 'g3',
+      src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Bride and groom smiling together',
+      caption: 'Always laughing together',
+      aspect: 'square',
+    },
+    {
+      id: 'g4',
+      src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Close-up of couple holding hands',
+      caption: 'A promise kept',
+      aspect: 'portrait',
+    },
+    {
+      id: 'g5',
+      src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Couple dancing outdoors',
+      caption: 'First dance preview',
+      aspect: 'landscape',
+    },
+    {
+      id: 'g6',
+      src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Romantic veil portrait',
+      caption: 'May 5, 2027',
+      aspect: 'square',
+    },
+  ] as GalleryPhoto[],
+
+  venues: [
+    {
+      id: 'ceremony',
+      label: '01 • THE CEREMONY',
+      title: 'Holy Matrimony',
+      name: "Archbishop's Palace Chapel",
+      address: 'D. Jakosalem St, Cebu City',
+      timeDisplay: 'Call Time: 2:30 PM  •  Processional: 3:00 PM',
+      note: 'Please arrive at least 30 minutes early for parking and seating.',
+      startIso: '2027-05-05T15:00:00+08:00',
+      endIso: '2027-05-05T16:30:00+08:00',
+      lat: 10.3065,
+      lng: 123.8995,
+      googleMapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Archbishop%27s+Palace+Chapel+D.+Jakosalem+St+Cebu+City',
+      wazeUrl: 'https://waze.com/ul?ll=10.3065,123.8995&navigate=yes',
+      image:
+        'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: 'reception',
+      label: '02 • THE RECEPTION',
+      title: 'Cocktails & Dinner',
+      name: 'Circa 1900 Casa Dos Belvedere',
+      address: 'Lahug, Cebu City',
+      timeDisplay: 'Cocktails: 5:00 PM  •  Program & Dinner: 6:00 PM',
+      note: 'On-site parking is available at Circa 1900 Casa Dos Belvedere.',
+      startIso: '2027-05-05T17:00:00+08:00',
+      endIso: '2027-05-05T22:00:00+08:00',
+      lat: 10.327,
+      lng: 123.9001,
+      googleMapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Circa+1900+Casa+Dos+Belvedere+Lahug+Cebu+City',
+      wazeUrl: 'https://waze.com/ul?ll=10.3270,123.9001&navigate=yes',
+      image:
+        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+    },
+  ] as VenueDetails[],
+
+  entourage: {
+    isTbd: true,
+    tbdMessage:
+      'We are currently finalizing our beloved parents, principal sponsors (Ninongs & Ninangs), secondary sponsors, and bridal party. Please check back soon!',
+    parentsOfGroom: [] as string[],
+    parentsOfBride: [] as string[],
+    principalSponsors: [] as SponsorPair[],
+    bestMan: '',
+    maidOfHonor: '',
+    secondarySponsors: [] as SecondarySponsor[],
+    groomsmen: [] as string[],
+    bridesmaids: [] as string[],
+    bearers: [] as { role: string; name: string }[],
+    flowerGirls: [] as string[],
+  },
+
+  dressCode: {
+    isTbd: false,
+    tbdMessage:
+      'We are currently finalizing our attire guide and wedding motif color palette. Stay tuned for updates!',
+    title: 'Semi-Formal • Aqua Splash',
+    subtitle:
+      'We invite you to celebrate with us in shades of aqua, seafoam green, dusty blue, or muted teal.',
+    ladies:
+      'Midi or maxi dress, elegant separates, or a dressy jumpsuit in our motif shades.',
+    gentlemen:
+      'Colored Barong Tagalog or long-sleeved dress shirt in our motif shades, paired with dress trousers and dress shoes. Jackets and ties are optional.',
+    brideNote:
+      'Our palette is a guide—no exact match needed! We kindly reserve pure white and ivory exclusively for the bride.',
+    swatches: [
+      { name: 'Aqua', hex: '#78C6C4', description: 'Main motif color' },
+      { name: 'Seafoam Green', hex: '#A0CCC1', description: 'Soft coastal green' },
+      { name: 'Dusty Blue', hex: '#9ABFD4', description: 'Breezy muted blue' },
+      { name: 'Muted Teal', hex: '#438F91', description: 'Deep oceanic teal' },
+    ] as ColorSwatch[],
+    lookbook: [
+      {
+        colorName: 'Aqua',
+        hex: '#78C6C4',
+        category: 'Ladies',
+        outfitLabel: 'Flowing Chiffon Dress',
+        image: './images/attire-aqua.jpg',
+      },
+      {
+        colorName: 'Seafoam Green',
+        hex: '#A0CCC1',
+        category: 'Ladies',
+        outfitLabel: 'Pleated Maxi Dress',
+        image: './images/attire-seafoam.jpg',
+      },
+      {
+        colorName: 'Dusty Blue',
+        hex: '#9ABFD4',
+        category: 'Gentlemen',
+        outfitLabel: 'Modern Colored Barong',
+        image: './images/attire-dusty-blue.jpg',
+      },
+      {
+        colorName: 'Muted Teal',
+        hex: '#438F91',
+        category: 'Gentlemen',
+        outfitLabel: 'Long-Sleeved Dress Shirt',
+        image: './images/attire-muted-teal.jpg',
+      },
+    ] as AttireLookbookItem[],
+  },
+
+  gifts: {
+    isTbd: true,
+    tbdMessage: 'GCash, Maya, and Bank Transfer details will be shared here soon.',
+    note:
+      "With all that we have, we've been truly blessed. Your presence and prayers are all that we request. However, if you desire to give nonetheless, a monetary gift is one we suggest as we begin our new home together.",
+    accounts: [] as GiftAccount[],
+  },
+
+  rsvp: {
+    defaultWebhookUrl:
+      'https://script.google.com/macros/s/AKfycbyi6sMbb85CqxRGCbLZkjnPun72UA0R61kCHcF-ua__8cl0FNWvQGXggwJ-ZCeLRf4NRA/exec',
+    maxDefaultSeats: 1,
+  },
+
+  faqs: [
+    {
+      question: 'Are children invited to the wedding?',
+      answer:
+        'While we adore your little ones, we have chosen to make our celebration an intimate, mostly adults-only event—with the exception of our flower girls, bearers, and immediate family children named on the invitation.',
+    },
+    {
+      question: 'Can I bring a plus-one?',
+      answer:
+        'Due to venue capacity, we can only accommodate the specific number of seats reserved on your personalized invitation link. Thank you so much for understanding!',
+    },
+    {
+      question: 'Is parking available at both venues?',
+      answer:
+        "Yes! Both Archbishop's Palace Chapel and Circa 1900 offer on-site parking for guests.",
+    },
+    {
+      question: 'What is an unplugged ceremony?',
+      answer:
+        'We warmly invite you to be fully present with us during the Mass. Kindly keep phones, cameras, and tablets tucked away during the ceremony so our official photo and video team can capture every moment unobstructed.',
+    },
+  ] as FaqItem[],
+
+  generator: {
+    /** Simple local PIN to access /generator */
+    pin: '2027',
+    defaultMessageTemplate: (guestName: string, seats: number, url: string) =>
+      `Dearest ${guestName},\n\nWe are overjoyed to invite you to celebrate our wedding on ${weddingData.date.displayDate} in ${weddingData.date.locationSummary}!\n\nWe have reserved ${seats} ${seats === 1 ? 'seat' : 'seats'} in your honor. Tap the link below to open your personal invitation and kindly RSVP on or before ${weddingData.date.rsvpDeadline}:\n\n${url}\n\nWith love,\n${weddingData.couple.groomFirst} & ${weddingData.couple.brideFirst}`,
+  },
+};

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Razel & Jane Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:razel-jane-reception-2027@wedding-invite
+DTSTAMP:20261217T050000Z
+DTSTART:20270505T090000Z
+DTEND:20270505T140000Z
+SUMMARY:Razel & Jane Wedding — Cocktails & Dinner
+DESCRIPTION:Cocktails: 5:00 PM • Program & Dinner: 6:00 PM\nOn-site parking is available at Circa 1900 Casa Dos Belvedere.
+LOCATION:Circa 1900 Casa Dos Belvedere\, Lahug\, Cebu City
+END:VEVENT
+END:VCALENDAR

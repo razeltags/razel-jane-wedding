@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Razel & Jane Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:razel-jane-ceremony-2027@wedding-invite
+DTSTAMP:20261217T050000Z
+DTSTART:20270505T070000Z
+DTEND:20270505T083000Z
+SUMMARY:Razel & Jane Wedding — Holy Matrimony
+DESCRIPTION:Call Time: 2:30 PM • Processional: 3:00 PM\nPlease arrive at least 30 minutes early for parking and seating.
+LOCATION:Archbishop's Palace Chapel\, D. Jakosalem St\, Cebu City
+END:VEVENT
+END:VCALENDAR
