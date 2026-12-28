@@ -56,6 +56,126 @@ function MilestoneVideo({
   );
 }
 
+function MilestoneSlideshow({
+  slides,
+  title,
+}: {
+  slides: string[];
+  title: string;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setIsVisible(entry.isIntersecting));
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-advance every 3s while scrolled into view
+  useEffect(() => {
+    if (!isVisible || slides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [isVisible, slides.length, index]);
+
+  // Preload upcoming slide smoothly while visible
+  useEffect(() => {
+    if (!isVisible || slides.length <= 1) return;
+    const nextImg = new Image();
+    nextImg.src = slides[(index + 1) % slides.length];
+  }, [isVisible, index, slides]);
+
+  const currentSrc = slides[index];
+
+  const goPrev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const goNext = () => setIndex((prev) => (prev + 1) % slides.length);
+
+  return (
+    <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-[#1E3436]">
+      <AnimatePresence mode="sync" initial={false}>
+        <motion.div
+          key={currentSrc}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.65, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          {/* Soft blurred backdrop so portrait & landscape photos fit without cropping faces */}
+          <img
+            src={currentSrc}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full scale-110 object-cover blur-xl brightness-75"
+          />
+          <img
+            src={currentSrc}
+            alt={`${title} — photo ${index + 1} of ${slides.length}`}
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Subtle manual controls */}
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="absolute top-1/2 left-2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#102628]/45 text-white backdrop-blur-xs transition hover:bg-[#102628]/70 sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="absolute top-1/2 right-2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#102628]/45 text-white backdrop-blur-xs transition hover:bg-[#102628]/70 sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          {/* Indicator dots */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-center gap-1.5">
+            {slides.map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                aria-label={`View photo ${dotIdx + 1}`}
+                onClick={() => setIndex(dotIdx)}
+                className={`pointer-events-auto h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                  dotIdx === index
+                    ? 'w-4 bg-white shadow'
+                    : 'w-1.5 bg-white/55 hover:bg-white/85'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function StoryGallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const photos = weddingData.gallery;
@@ -120,6 +240,11 @@ export function StoryGallery() {
                   <MilestoneVideo
                     src={milestone.video}
                     poster={milestone.poster ?? milestone.image}
+                    title={milestone.title}
+                  />
+                ) : milestone.slides?.length ? (
+                  <MilestoneSlideshow
+                    slides={milestone.slides}
                     title={milestone.title}
                   />
                 ) : (

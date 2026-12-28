@@ -5,6 +5,7 @@ export interface StoryMilestone {
   image: string;
   video?: string;
   poster?: string;
+  slides?: string[];
 }
 
 export interface GalleryPhoto {
@@ -115,8 +116,21 @@ export const weddingData = {
       title: 'MBA Classmates to Forever',
       description:
         'What started as being classmates in MBA soon led to our first face-to-face meeting—and before long, we became official lovers.',
-      image:
-        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
+      image: './images/mba-01.jpg',
+      slides: [
+        './images/mba-01.jpg',
+        './images/mba-02.jpg',
+        './images/mba-03.jpg',
+        './images/mba-04.jpg',
+        './images/mba-05.jpg',
+        './images/mba-06.jpg',
+        './images/mba-07.jpg',
+        './images/mba-08.jpg',
+        './images/mba-09.jpg',
+        './images/mba-10.jpg',
+        './images/mba-11.jpg',
+        './images/mba-12.jpg',
+      ],
     },
     {
       year: '2025',
