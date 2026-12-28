@@ -3,6 +3,8 @@ export interface StoryMilestone {
   title: string;
   description: string;
   image: string;
+  video?: string;
+  poster?: string;
 }
 
 export interface GalleryPhoto {
@@ -121,8 +123,9 @@ export const weddingData = {
       title: 'Travels & New Horizons',
       description:
         'A year of exploring side by side—from our very first trip together to our first international travel adventure.',
-      image:
-        'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80',
+      image: './images/travel-poster.jpg',
+      poster: './images/travel-poster.jpg',
+      video: './videos/travels-2025.mp4',
     },
     {
       year: '2026',

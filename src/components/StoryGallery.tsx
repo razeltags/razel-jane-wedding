@@ -1,8 +1,60 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { weddingData } from '../data/weddingData';
 import { SectionHeading } from './SectionHeading';
+
+function MilestoneVideo({
+  src,
+  poster,
+  title,
+}: {
+  src: string;
+  poster?: string;
+  title: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      video.play().catch(() => {});
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={title}
+      className="h-full w-full object-cover"
+    />
+  );
+}
 
 export function StoryGallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -64,12 +116,20 @@ export function StoryGallery() {
               className="group overflow-hidden rounded-2xl border border-[#78C6C4]/35 border-t-4 border-t-[#78C6C4] bg-white shadow-sm transition hover:shadow-md"
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#D5ECE9]">
-                <img
-                  src={milestone.image}
-                  alt={milestone.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
+                {milestone.video ? (
+                  <MilestoneVideo
+                    src={milestone.video}
+                    poster={milestone.poster ?? milestone.image}
+                    title={milestone.title}
+                  />
+                ) : (
+                  <img
+                    src={milestone.image}
+                    alt={milestone.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                )}
               </div>
               <div className="p-6 text-center">
                 <span className="inline-block rounded-full bg-[#78C6C4]/25 px-3 py-1 text-[11px] font-semibold tracking-[0.22em] text-[#22585B]">
