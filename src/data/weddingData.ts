@@ -119,10 +119,10 @@ export const weddingData = {
       image: './images/mba-01.jpg',
       slides: [
         './images/mba-01.jpg',
-        './images/mba-02.jpg',
-        './images/mba-03.jpg',
+        './images/mba-02.jpg?v=2',
+        './images/mba-03.jpg?v=2',
         './images/mba-04.jpg',
-        './images/mba-05.jpg',
+        './images/mba-05.jpg?v=2',
         './images/mba-06.jpg',
         './images/mba-07.jpg',
         './images/mba-08.jpg',
@@ -130,6 +130,8 @@ export const weddingData = {
         './images/mba-10.jpg',
         './images/mba-11.jpg',
         './images/mba-12.jpg',
+        './images/mba-13.jpg',
+        './images/mba-14.jpg',
       ],
     },
     {
