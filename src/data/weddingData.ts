@@ -137,9 +137,9 @@ export const weddingData = {
       title: 'Travels & New Horizons',
       description:
         'A year of exploring side by side—from our very first trip together to our first international travel adventure.',
-      image: './images/travel-poster.jpg',
-      poster: './images/travel-poster.jpg',
-      video: './videos/travels-2025.mp4',
+      image: './images/travel-poster-v2.jpg',
+      poster: './images/travel-poster-v2.jpg',
+      video: './videos/travels-2025-full.mp4',
     },
     {
       year: '2026',
