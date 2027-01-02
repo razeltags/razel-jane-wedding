@@ -99,23 +99,29 @@ export function HeroCountdown() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#15393C]/55 via-[#255E61]/30 to-[#15393C]/90" />
 
       {/* Top subtle navigation bar */}
-      <nav className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-5 sm:px-10">
-        <span className="font-editorial text-xl tracking-widest text-[#FAFDFC]">
+      <nav className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 py-5 sm:px-10">
+        <span className="shrink-0 whitespace-nowrap font-editorial text-lg tracking-widest text-[#FAFDFC] sm:text-xl">
           {weddingData.couple.monogram}
         </span>
-        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAFDFC]/85 sm:gap-6">
-          <a href="#venues" className="transition hover:text-[#A0CCC1]">
+        <div className="flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#FAFDFC]/85 sm:gap-5 sm:text-[11px] sm:tracking-[0.18em]">
+          <a href="#venues" className="whitespace-nowrap transition hover:text-[#A0CCC1]">
             Venues
           </a>
-          <a href="#entourage" className="hidden transition hover:text-[#A0CCC1] sm:inline">
+          <a href="#entourage" className="hidden whitespace-nowrap transition hover:text-[#A0CCC1] md:inline">
             Entourage
           </a>
-          <a href="#gifts" className="hidden transition hover:text-[#A0CCC1] sm:inline">
+          <a href="#attire" className="whitespace-nowrap transition hover:text-[#A0CCC1]">
+            Dress Code
+          </a>
+          <a href="#gifts" className="hidden whitespace-nowrap transition hover:text-[#A0CCC1] md:inline">
             Gifts
+          </a>
+          <a href="#faqs" className="whitespace-nowrap transition hover:text-[#A0CCC1]">
+            FAQs
           </a>
           <a
             href="#rsvp"
-            className="rounded-full border border-[#78C6C4]/65 bg-[#FAFDFC]/10 px-4 py-1.5 text-[#FAFDFC] backdrop-blur-sm transition hover:bg-[#78C6C4] hover:text-[#102628]"
+            className="whitespace-nowrap rounded-full border border-[#78C6C4]/65 bg-[#FAFDFC]/10 px-3 py-1 text-[#FAFDFC] backdrop-blur-sm transition hover:bg-[#78C6C4] hover:text-[#102628] sm:px-4 sm:py-1.5"
           >
             RSVP
           </a>
