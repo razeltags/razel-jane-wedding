@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Shirt, Sparkles } from 'lucide-react';
+import { Check, Info, Shirt, Sparkles } from 'lucide-react';
 import { weddingData } from '../data/weddingData';
 import { SectionHeading } from './SectionHeading';
 
@@ -82,6 +82,21 @@ export function DressCodeSection() {
                   </p>
                 </div>
               </div>
+
+              {/* Strict Chapel Attire Reminder */}
+              {dressCode.chapelNote && (
+                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#C39B4A]/45 bg-[#FAF8F2] p-4 text-left">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#B08635]" />
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8E6A22]">
+                      Strict Chapel Attire Reminder (Especially for the Ladies)
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4C5F61] sm:text-sm">
+                      {dressCode.chapelNote}
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Interactive Color Swatches */}
               <div className="mt-10">

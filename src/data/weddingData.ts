@@ -267,9 +267,11 @@ export const weddingData = {
     subtitle:
       'We invite you to celebrate with us in shades of aqua, seafoam green, dusty blue, or muted teal.',
     ladies:
-      'Midi or maxi dress, elegant separates, or a dressy jumpsuit in our motif shades.',
+      'Modest midi or maxi dress with sleeves, elegant separates, or a dressy jumpsuit in our motif shades. Kindly avoid tube tops, sleeveless styles, or skimpy attire for the chapel ceremony.',
     gentlemen:
       'Colored Barong Tagalog or long-sleeved dress shirt in our motif shades, paired with dress trousers and dress shoes. Jackets and ties are optional.',
+    chapelNote:
+      'Archbishop’s Palace Chapel strictly requires decent, modest attire for all guests and entourage. Tube tops, sleeveless dresses, bare shoulders, and skimpy attire are strictly not allowed inside the chapel (a shawl or bolero may be worn over sleeveless outfits during the Mass).',
     brideNote:
       'Our palette is a guide—no exact match needed! We kindly reserve pure white and ivory exclusively for the bride.',
     swatches: [
@@ -283,15 +285,15 @@ export const weddingData = {
         colorName: 'Aqua',
         hex: '#78C6C4',
         category: 'Ladies',
-        outfitLabel: 'Flowing Chiffon Dress',
-        image: './images/attire-aqua.jpg',
+        outfitLabel: 'Sleeved Chiffon Dress',
+        image: './images/attire-aqua-sleeved.jpg',
       },
       {
         colorName: 'Seafoam Green',
         hex: '#A0CCC1',
         category: 'Ladies',
-        outfitLabel: 'Pleated Maxi Dress',
-        image: './images/attire-seafoam.jpg',
+        outfitLabel: 'Sleeved Pleated Maxi',
+        image: './images/attire-seafoam-sleeved.jpg',
       },
       {
         colorName: 'Dusty Blue',
