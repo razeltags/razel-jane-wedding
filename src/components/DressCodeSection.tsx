@@ -89,7 +89,7 @@ export function DressCodeSection() {
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#B08635]" />
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8E6A22]">
-                      Strict Chapel Attire Reminder (Especially for the Ladies)
+                      Strict Chapel Attire Reminder
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#4C5F61] sm:text-sm">
                       {dressCode.chapelNote}
