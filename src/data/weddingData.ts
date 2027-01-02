@@ -256,9 +256,24 @@ export const weddingData = {
     bestMan: 'John Patrick Seno',
     maidOfHonor: 'Jenelle Amamince',
     secondarySponsors: [
-      { male: 'Esmeraldo Ybañez Jr.', female: 'Dianne Ybañez' },
-      { male: 'Jaynard Amamince', female: 'Johana Marie Amamince' },
-      { male: 'George Miguel Remotigue', female: 'Trish Janel Remotigue' },
+      {
+        role: 'Candle',
+        subtitle: 'To light our path',
+        male: 'Esmeraldo Ybañez Jr.',
+        female: 'Dianne Ybañez',
+      },
+      {
+        role: 'Veil',
+        subtitle: 'To clothe us as one',
+        male: 'Jaynard Amamince',
+        female: 'Johana Marie Amamince',
+      },
+      {
+        role: 'Cord',
+        subtitle: 'To bind us together',
+        male: 'George Miguel Remotigue',
+        female: 'Trish Janel Remotigue',
+      },
     ] as SecondarySponsor[],
     groomsmen: [
       'Lee James Felisilda',
