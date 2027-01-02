@@ -70,6 +70,12 @@ export function GiftGuideSection() {
   const currentAccount =
     accounts.find((a) => a.id === activeTab) ?? accounts[0];
 
+  const hasCopyableNumber = Boolean(
+    currentAccount?.accountNumber &&
+      !/[*•]/.test(currentAccount.accountNumber) &&
+      !/^account ending/i.test(currentAccount.accountNumber)
+  );
+
   const handleCopy = (account: GiftAccount) => {
     const cleanNumber = account.accountNumber.replace(/\s+/g, '');
     navigator.clipboard?.writeText(cleanNumber).then(() => {
@@ -136,7 +142,7 @@ export function GiftGuideSection() {
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#C39B4A]/30 bg-[#FAFDFC] p-6 shadow-2xl sm:p-7"
+              className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#C39B4A]/30 bg-[#FAFDFC] p-6 shadow-2xl sm:p-7"
             >
               <button
                 type="button"
@@ -158,7 +164,12 @@ export function GiftGuideSection() {
               </h3>
 
               {/* Provider Tabs */}
-              <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-full bg-[#EBF5F4] p-1">
+              <div
+                className="mt-5 grid gap-1.5 rounded-full bg-[#EBF5F4] p-1"
+                style={{
+                  gridTemplateColumns: `repeat(${accounts.length}, minmax(0, 1fr))`,
+                }}
+              >
                 {accounts.map((acc) => {
                   const isActive = acc.id === activeTab;
                   return (
@@ -186,8 +197,8 @@ export function GiftGuideSection() {
                 <button
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
-                  className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[#438F91]/25 bg-white p-3 shadow-inner transition-all duration-300 ${
-                    isZoomed ? 'h-64 w-64' : 'h-48 w-48'
+                  className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-[#438F91]/25 bg-white p-2 shadow-inner transition-all duration-300 ${
+                    isZoomed ? 'h-[26rem] w-72 sm:w-80' : 'h-80 w-60'
                   }`}
                   title="Tap to zoom QR code"
                 >
@@ -231,33 +242,48 @@ export function GiftGuideSection() {
 
                 {/* Action Buttons */}
                 <div className="mt-4 flex w-full gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(currentAccount)}
-                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2F6E70] px-4 py-3 text-xs font-medium text-white transition hover:bg-[#235658]"
-                  >
-                    {copiedId === currentAccount.id ? (
-                      <>
-                        <Check className="h-4 w-4 text-[#DFC385]" />
-                        <span>Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4 text-[#DFC385]" />
-                        <span>Copy Account Number</span>
-                      </>
-                    )}
-                  </button>
+                  {hasCopyableNumber ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(currentAccount)}
+                        className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2F6E70] px-4 py-3 text-xs font-medium text-white transition hover:bg-[#235658]"
+                      >
+                        {copiedId === currentAccount.id ? (
+                          <>
+                            <Check className="h-4 w-4 text-[#DFC385]" />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-4 w-4 text-[#DFC385]" />
+                            <span>Copy Account Number</span>
+                          </>
+                        )}
+                      </button>
 
-                  {currentAccount.qrImage && (
-                    <a
-                      href={currentAccount.qrImage}
-                      download={`${currentAccount.id}-qr.png`}
-                      aria-label="Download QR Code"
-                      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#438F91]/35 bg-white text-[#438F91] transition hover:bg-[#EBF5F4]"
-                    >
-                      <Download className="h-4 w-4" />
-                    </a>
+                      {currentAccount.qrImage && (
+                        <a
+                          href={currentAccount.qrImage}
+                          download={`razel-jane-${currentAccount.id}-qr.jpg`}
+                          aria-label="Download QR Code"
+                          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#438F91]/35 bg-white text-[#438F91] transition hover:bg-[#EBF5F4]"
+                        >
+                          <Download className="h-4 w-4" />
+                        </a>
+                      )}
+                    </>
+                  ) : (
+                    currentAccount.qrImage && (
+                      <a
+                        href={currentAccount.qrImage}
+                        download={`razel-jane-${currentAccount.id}-qr.jpg`}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#2F6E70] px-4 py-3 text-xs font-medium text-white transition hover:bg-[#235658]"
+                      >
+                        <Download className="h-4 w-4 text-[#DFC385]" />
+                        <span>Save / Download QR Code</span>
+                      </a>
+                    )
                   )}
                 </div>
               </div>

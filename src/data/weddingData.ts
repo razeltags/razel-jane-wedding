@@ -313,11 +313,32 @@ export const weddingData = {
   },
 
   gifts: {
-    isTbd: true,
+    isTbd: false,
     tbdMessage: 'GCash, Maya, and Bank Transfer details will be shared here soon.',
     note:
       "With all that we have, we've been truly blessed. Your presence and prayers are all that we request. However, if you desire to give nonetheless, a monetary gift is one we suggest as we begin our new home together.",
-    accounts: [] as GiftAccount[],
+    accounts: [
+      {
+        id: 'gcash',
+        label: 'GCash',
+        provider: 'GCash • InstaPay QR',
+        accountName: 'Razel Tagalog',
+        accountNumber: '+63 995 980 ••••',
+        branchOrNote:
+          'Save or screenshot this QR code and upload it in GCash, Maya, or any InstaPay banking app.',
+        qrImage: './images/qr-gcash.jpg',
+      },
+      {
+        id: 'bank',
+        label: 'Metrobank',
+        provider: 'Metrobank • InstaPay QR',
+        accountName: 'Razel Tagalog',
+        accountNumber: 'Account ending in 6097',
+        branchOrNote:
+          'Save or screenshot this QR code and scan or upload via InstaPay from any bank or e-wallet.',
+        qrImage: './images/qr-metrobank.jpg',
+      },
+    ] as GiftAccount[],
   },
 
   rsvp: {
