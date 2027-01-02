@@ -247,7 +247,7 @@ export function StoryGallery({ guestName: initialGuestName }: { guestName?: stri
   }, [isGalleryConnected]);
 
   const photos = useMemo<CombinedGalleryItem[]>(
-    () => [...weddingData.gallery, ...guestPhotos],
+    () => [...guestPhotos, ...weddingData.gallery],
     [guestPhotos]
   );
 
@@ -427,33 +427,65 @@ export function StoryGallery({ guestName: initialGuestName }: { guestName?: stri
           <SectionHeading
             eyebrow="Our Living Album"
             title="Captured Moments"
-            subtitle="From our prenup portraits to the candid photos you capture on our wedding day — tap any photograph to view in full screen."
+            subtitle="Relive our celebration through the eyes of everyone we love—tap any photograph to view in full screen."
           />
 
-          {/* Guest Photo Sharing Actions */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setUploadError('');
-                setUploadSuccessCount(0);
-                setUploadModalOpen(true);
-              }}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#438F91] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-sm transition hover:bg-[#327274]"
-            >
-              <Camera className="h-4 w-4 text-[#DFC385]" />
-              <span>Share Your Photos</span>
-            </button>
+          {/* Key Visual Banner with Overlaid Call-to-Action */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7 }}
+            className="relative mt-9 overflow-hidden rounded-3xl border border-[#C39B4A]/35 bg-[#163134] shadow-lg"
+          >
+            <img
+              src="./images/captured-moments-kv.jpg"
+              alt="Captured Moments — your shared wedding photos belong here"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0E2426]/18 via-[#112E31]/38 to-[#0E2426]/32" />
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#DFC385]/28 sm:inset-4" />
 
-            <button
-              type="button"
-              onClick={() => setQrModalOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C39B4A]/45 bg-[#FAF8F2] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#9E7B34] transition hover:bg-[#C39B4A] hover:text-white"
-            >
-              <QrCode className="h-4 w-4" />
-              <span>Table QR Code</span>
-            </button>
-          </div>
+            <div className="relative z-10 flex min-h-[16rem] flex-col items-center justify-center px-6 py-11 text-center sm:min-h-[19rem] sm:px-12 sm:py-14">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFC385]/45 bg-[#102628]/45 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#DFC385] backdrop-blur-xs">
+                <Sparkles className="h-3 w-3" />
+                <span>Live Wedding Album</span>
+              </span>
+
+              <h3 className="mt-4 max-w-xl font-editorial text-3xl leading-tight text-white drop-shadow-sm sm:text-4xl">
+                Your Captured Moments Belong Here
+              </h3>
+
+              <p className="mt-3 max-w-md text-xs leading-relaxed text-[#E3F1EF]/90 sm:text-sm">
+                Every photo you capture and share on our special day appears right here in our living album.
+              </p>
+
+              {/* Guest Photo Sharing Actions */}
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUploadError('');
+                    setUploadSuccessCount(0);
+                    setUploadModalOpen(true);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#438F91] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-md transition hover:bg-[#53A2A4]"
+                >
+                  <Camera className="h-4 w-4 text-[#DFC385]" />
+                  <span>Share Your Photos</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFC385]/60 bg-[#FAF8F2]/92 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#1E3436] shadow-sm transition hover:bg-[#DFC385] hover:text-[#102628]"
+                >
+                  <QrCode className="h-4 w-4 text-[#438F91]" />
+                  <span>Table QR Code</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
 
           {isLoadingGuestPhotos && (
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-[#587173]">
