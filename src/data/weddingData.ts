@@ -271,7 +271,7 @@ export const weddingData = {
     gentlemen:
       'Colored Barong Tagalog or long-sleeved dress shirt in our motif shades, paired with dress trousers and dress shoes. Jackets and ties are optional.',
     chapelNote:
-      'Archbishop’s Palace Chapel strictly requires decent, modest attire for all guests and entourage. Tube tops, sleeveless dresses, bare shoulders, and skimpy attire are strictly not allowed inside the chapel (a shawl or bolero may be worn over sleeveless outfits during the Mass).',
+      'Archbishop’s Palace Chapel strictly requires decent, modest attire for all guests and entourage. Tube tops, sleeveless dresses, bare shoulders, and skimpy attire are strictly not allowed inside the chapel (a shawl or bolero may be worn over sleeveless outfits during the Mass and removed at the reception).',
     brideNote:
       'Our palette is a guide—no exact match needed! We kindly reserve pure white and ivory exclusively for the bride.',
     swatches: [
@@ -292,8 +292,8 @@ export const weddingData = {
         colorName: 'Seafoam Green',
         hex: '#A0CCC1',
         category: 'Ladies',
-        outfitLabel: 'Sleeved Pleated Maxi',
-        image: './images/attire-seafoam-sleeved.jpg',
+        outfitLabel: 'Maxi Dress with Shawl',
+        image: './images/attire-seafoam-shawl.jpg',
       },
       {
         colorName: 'Dusty Blue',
