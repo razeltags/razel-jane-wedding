@@ -115,7 +115,7 @@ export const weddingData = {
       year: '2024',
       title: 'MBA Classmates to Forever',
       description:
-        'What started as being classmates in MBA soon led to our first face-to-face meeting—and before long, we became official lovers.',
+        'What began as simple interactions during our virtual MBA classes blossomed into something more. What first caught our minds soon won our hearts, and before we knew it, we had officially become a couple.',
       image: './images/mba-01.jpg',
       slides: [
         './images/mba-01.jpg',
