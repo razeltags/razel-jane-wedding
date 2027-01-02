@@ -39,8 +39,8 @@ export interface SponsorPair {
 }
 
 export interface SecondarySponsor {
-  role: 'Candle' | 'Veil' | 'Cord';
-  subtitle: string;
+  role?: 'Candle' | 'Veil' | 'Cord';
+  subtitle?: string;
   male: string;
   female: string;
 }
@@ -244,19 +244,38 @@ export const weddingData = {
   ] as VenueDetails[],
 
   entourage: {
-    isTbd: true,
+    isTbd: false,
     tbdMessage:
       'We are currently finalizing our beloved parents, principal sponsors (Ninongs & Ninangs), secondary sponsors, and bridal party. Please check back soon!',
-    parentsOfGroom: [] as string[],
-    parentsOfBride: [] as string[],
-    principalSponsors: [] as SponsorPair[],
-    bestMan: '',
-    maidOfHonor: '',
-    secondarySponsors: [] as SecondarySponsor[],
-    groomsmen: [] as string[],
-    bridesmaids: [] as string[],
-    bearers: [] as { role: string; name: string }[],
-    flowerGirls: [] as string[],
+    parentsOfGroom: ['Alejandro Tagalog', 'Sylvana Tagalog'],
+    parentsOfBride: ['Renato Amamince', 'Anita Amamince'],
+    principalSponsors: [
+      { ninong: 'George Daan', ninang: 'Vicky Daan' },
+      { ninong: 'Fidel Llave', ninang: 'Lourdes Llave' },
+    ] as SponsorPair[],
+    bestMan: 'John Patrick Seno',
+    maidOfHonor: 'Jenelle Amamince',
+    secondarySponsors: [
+      { male: 'Esmeraldo Ybañez Jr.', female: 'Dianne Ybañez' },
+      { male: 'Jaynard Amamince', female: 'Johana Marie Amamince' },
+      { male: 'George Miguel Remotigue', female: 'Trish Janel Remotigue' },
+    ] as SecondarySponsor[],
+    groomsmen: [
+      'Lee James Felisilda',
+      'George Miguel Remotigue',
+      'Auje Mark Tuquib',
+    ],
+    bridesmaids: [
+      'Janette Amamince',
+      'Reeva Calapatia',
+      'Maria Camille Bote',
+    ],
+    bearers: [
+      { role: 'Ring Bearer', name: 'Joshirou Jion Amamince' },
+      { role: 'Coin Bearer', name: 'Lucas Alexriel Amamince' },
+      { role: 'Bible Bearer', name: 'John Matthew Amamince' },
+    ],
+    flowerGirls: ['Maria Natalia Lucero'],
   },
 
   dressCode: {

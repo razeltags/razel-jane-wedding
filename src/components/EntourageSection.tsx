@@ -107,27 +107,52 @@ export function EntourageSection() {
                 </div>
               </div>
 
-              {/* Secondary Sponsors: Candle, Veil, Cord */}
+              {/* Secondary Sponsors */}
               <div className="border-b border-[#438F91]/18 py-10 text-center">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#438F91]">
                   Secondary Sponsors
                 </p>
-                <div className="mt-7 grid gap-8 sm:grid-cols-3">
-                  {entourage.secondarySponsors.map((item) => (
-                    <div key={item.role} className="rounded-2xl bg-[#F4F9F8] px-4 py-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#438F91]">
-                        {item.role}
-                      </p>
-                      <p className="mt-0.5 text-[11px] italic text-[#587173]">
-                        {item.subtitle}
-                      </p>
-                      <div className="mt-3 space-y-1 font-editorial text-lg text-[#1E3436]">
-                        <p>{item.male}</p>
-                        <p>{item.female}</p>
+                {entourage.secondarySponsors.some((item) => item.role) ? (
+                  <div className="mt-7 grid gap-8 sm:grid-cols-3">
+                    {entourage.secondarySponsors.map((item, idx) => (
+                      <div
+                        key={item.role ?? idx}
+                        className="rounded-2xl bg-[#F4F9F8] px-4 py-5"
+                      >
+                        {item.role && (
+                          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#438F91]">
+                            {item.role}
+                          </p>
+                        )}
+                        {item.subtitle && (
+                          <p className="mt-0.5 text-[11px] italic text-[#587173]">
+                            {item.subtitle}
+                          </p>
+                        )}
+                        <div className="mt-3 space-y-1 font-editorial text-lg text-[#1E3436]">
+                          <p>{item.male}</p>
+                          <p>{item.female}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-6 space-y-3">
+                    {entourage.secondarySponsors.map((pair, index) => (
+                      <div
+                        key={index}
+                        className="grid grid-cols-2 items-center gap-3 text-sm sm:gap-8 sm:text-base"
+                      >
+                        <p className="text-right font-editorial text-lg text-[#1E3436] sm:text-xl">
+                          {pair.male}
+                        </p>
+                        <p className="border-l border-[#C39B4A]/35 pl-3 text-left font-editorial text-lg text-[#1E3436] sm:pl-8 sm:text-xl">
+                          {pair.female}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Groomsmen & Bridesmaids */}
@@ -177,7 +202,7 @@ export function EntourageSection() {
 
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#438F91]">
-                      Flower Girls
+                      {entourage.flowerGirls.length === 1 ? 'Flower Girl' : 'Flower Girls'}
                     </p>
                     <ul className="mt-4 space-y-2 font-editorial text-lg text-[#1E3436] sm:text-xl">
                       {entourage.flowerGirls.map((name) => (
