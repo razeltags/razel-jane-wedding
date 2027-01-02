@@ -161,50 +161,7 @@ export const weddingData = {
     },
   ] as StoryMilestone[],
 
-  gallery: [
-    {
-      id: 'g1',
-      src: './images/gallery-rings.jpg',
-      alt: 'Gold wedding rings in a seafoam velvet box',
-      caption: 'Two rings, one lifelong promise',
-      aspect: 'portrait',
-    },
-    {
-      id: 'g2',
-      src: './images/gallery-tablescape.jpg',
-      alt: 'Candlelit wedding reception table setting with aqua and gold accents',
-      caption: 'Set for an unforgettable celebration',
-      aspect: 'landscape',
-    },
-    {
-      id: 'g3',
-      src: './images/gallery-bouquet.jpg',
-      alt: 'Bridal bouquet of white roses and eucalyptus with aqua silk ribbon',
-      caption: 'Blooms for May 5, 2027',
-      aspect: 'square',
-    },
-    {
-      id: 'g4',
-      src: './images/gallery-chapel-aisle.jpg',
-      alt: 'Sunlit chapel aisle lined with white floral arrangements',
-      caption: 'Walking toward forever',
-      aspect: 'portrait',
-    },
-    {
-      id: 'g5',
-      src: './images/gallery-toast.jpg',
-      alt: 'Sparkling champagne flutes beside white roses and candlelight',
-      caption: 'A toast to love & new beginnings',
-      aspect: 'landscape',
-    },
-    {
-      id: 'g6',
-      src: './images/gallery-cake.jpg',
-      alt: 'Minimalist three-tier ivory wedding cake with soft gold and greenery',
-      caption: 'Sweet moments ahead',
-      aspect: 'square',
-    },
-  ] as GalleryPhoto[],
+  gallery: [] as GalleryPhoto[],
 
   venues: [
     {

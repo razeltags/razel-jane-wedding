@@ -427,7 +427,7 @@ export function StoryGallery({ guestName: initialGuestName }: { guestName?: stri
           <SectionHeading
             eyebrow="Our Living Album"
             title="Captured Moments"
-            subtitle="Relive our celebration through the eyes of everyone we love—tap any photograph to view in full screen."
+            subtitle="Relive our celebration through the eyes of everyone we love—share your candid shots and come back anytime to browse the memories."
           />
 
           {/* Key Visual Banner with Overlaid Call-to-Action */}
@@ -494,54 +494,56 @@ export function StoryGallery({ guestName: initialGuestName }: { guestName?: stri
             </p>
           )}
 
-          <div className="mt-12 columns-2 gap-3.5 space-y-3.5 sm:columns-3 sm:gap-5 sm:space-y-5">
-            {photos.map((photo, index) => {
-              const displaySrc = photo.thumbSrc ?? photo.src;
-              return (
-                <motion.button
-                  key={photo.id}
-                  type="button"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
-                  onClick={() => setActiveIndex(index)}
-                  className="group relative block w-full cursor-pointer break-inside-avoid overflow-hidden rounded-xl border border-[#78C6C4]/30 bg-[#D5ECE9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#438F91]"
-                >
-                  <img
-                    src={displaySrc}
-                    alt={photo.alt}
-                    loading="lazy"
-                    onError={(e) => {
-                      if (photo.fallbackSrc && e.currentTarget.src !== photo.fallbackSrc) {
-                        e.currentTarget.src = photo.fallbackSrc;
-                      }
-                    }}
-                    className="h-auto w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  {photo.isGuestUpload && (
-                    <span className="absolute top-2 left-2 rounded-full bg-[#15393C]/75 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#DFC385] backdrop-blur-xs">
-                      Guest Shot
-                    </span>
-                  )}
-                  {(photo.caption || photo.guestName) && (
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102628]/80 via-[#102628]/30 to-transparent px-3 pt-8 pb-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      {photo.caption && (
-                        <p className="text-xs font-medium text-white">
-                          {photo.caption}
-                        </p>
-                      )}
-                      {photo.guestName && (
-                        <p className="mt-0.5 text-[10px] text-[#DFC385]">
-                          Captured by {photo.guestName}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </motion.button>
-              );
-            })}
-          </div>
+          {photos.length > 0 && (
+            <div className="mt-12 columns-2 gap-3.5 space-y-3.5 sm:columns-3 sm:gap-5 sm:space-y-5">
+              {photos.map((photo, index) => {
+                const displaySrc = photo.thumbSrc ?? photo.src;
+                return (
+                  <motion.button
+                    key={photo.id}
+                    type="button"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
+                    onClick={() => setActiveIndex(index)}
+                    className="group relative block w-full cursor-pointer break-inside-avoid overflow-hidden rounded-xl border border-[#78C6C4]/30 bg-[#D5ECE9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#438F91]"
+                  >
+                    <img
+                      src={displaySrc}
+                      alt={photo.alt}
+                      loading="lazy"
+                      onError={(e) => {
+                        if (photo.fallbackSrc && e.currentTarget.src !== photo.fallbackSrc) {
+                          e.currentTarget.src = photo.fallbackSrc;
+                        }
+                      }}
+                      className="h-auto w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    {photo.isGuestUpload && (
+                      <span className="absolute top-2 left-2 rounded-full bg-[#15393C]/75 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#DFC385] backdrop-blur-xs">
+                        Guest Shot
+                      </span>
+                    )}
+                    {(photo.caption || photo.guestName) && (
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102628]/80 via-[#102628]/30 to-transparent px-3 pt-8 pb-2.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        {photo.caption && (
+                          <p className="text-xs font-medium text-white">
+                            {photo.caption}
+                          </p>
+                        )}
+                        {photo.guestName && (
+                          <p className="mt-0.5 text-[10px] text-[#DFC385]">
+                            Captured by {photo.guestName}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
