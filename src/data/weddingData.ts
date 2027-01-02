@@ -326,8 +326,8 @@ export const weddingData = {
         colorName: 'Seafoam Green',
         hex: '#A0CCC1',
         category: 'Ladies',
-        outfitLabel: 'Maxi Dress with Shawl',
-        image: './images/attire-seafoam-shawl-v2.jpg',
+        outfitLabel: 'Maxi Dress with Bolero',
+        image: './images/attire-seafoam-bolero.jpg',
       },
       {
         colorName: 'Dusty Blue',
