@@ -293,7 +293,7 @@ export const weddingData = {
         hex: '#A0CCC1',
         category: 'Ladies',
         outfitLabel: 'Maxi Dress with Shawl',
-        image: './images/attire-seafoam-shawl.jpg',
+        image: './images/attire-seafoam-shawl-v2.jpg',
       },
       {
         colorName: 'Dusty Blue',
